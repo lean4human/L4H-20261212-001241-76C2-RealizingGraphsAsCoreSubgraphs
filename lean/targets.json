@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261212-001241-76C2-RealizingGraphsAsCoreSubgraphs",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For a finite simple connected undirected graph $H$, let $f_H(v)$ be the number of connected subgraphs of $H$ containing the vertex $v$. The subgraph core of $H$ is\n$$\nS_c(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ f_H(w)\\le f_H(v)\\}.\n$$\nThe core subgraph of $H$ is the induced subgraph $H[S_c(H)]$.\n\nGiven any finite simple connected undirected graph $G$, does there exist a finite simple connected undirected graph $H$ such that $H[S_c(H)]\\cong G$?",
+          "title": "Realizing graphs as core subgraphs",
+          "value": "This question asks whether counting connected subgraphs through each vertex can produce every connected graph as the induced graph on all maximizing vertices of some host."
+        },
+        "zh": {
+          "statement": "设 $H$ 为有限简单连通无向图，令 $f_H(v)$ 为 $H$ 中含顶点 $v$ 的连通子图数。$H$ 的子图核心为\n$$\nS_c(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ f_H(w)\\le f_H(v)\\}.\n$$\n$H$ 的核心子图是诱导子图 $H[S_c(H)]$。\n\n给定任意有限简单连通无向图 $G$，是否存在有限简单连通无向图 $H$，使得 $H[S_c(H)]\\cong G$？",
+          "title": "图作为核心子图的实现问题",
+          "value": "该问题探究以各顶点所在的连通子图数衡量中心性时，能否在某个宿主图的全体最大值顶点上诱导出任意给定的连通图。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Dinesh Pandey",
+          "Kamal Lochan Patra"
+        ],
+        "locator": "Section Three, subsection Two, page Nine, Question Three dot Twenty-Eight. Definition Three dot Twenty-Three on the same page defines the subgraph core. The paragraph introducing the question defines the core subgraph. The opening paragraph of Section One on page One specifies the graph domain.",
+        "path": "README.md",
+        "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed the question in the October 2021 version of their paper.",
+        "revision": "c61705b84e7bdc7e40587095d607cb2ba0494d7c",
+        "sha256": "cb54674792e75f2375d98f4a208dd6276e441709f05555f7fc562443d26f302e"
+      },
+      "state": "preparing",
+      "target_digest": "eab4e6455d890d3d0609961f67340ce8a73933c7bdb7454d6fd15482a1ae333a"
+    }
+  }
 }
