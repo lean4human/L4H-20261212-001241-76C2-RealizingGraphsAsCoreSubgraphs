@@ -24,6 +24,30 @@
           "value": "该问题探究以各顶点所在的连通子图数衡量中心性时，能否在某个宿主图的全体最大值顶点上诱导出任意给定的连通图。"
         }
       },
+      "review": {
+        "boundary_cases": "A single vertex is allowed both as a graph and as a counted connected subgraph. Every vertex tied for the maximum enters the core. Distinct edge choices on the same vertices are counted separately.",
+        "correspondence": {
+          "conclusion": "For each input graph there exists a finite connected host together with an isomorphism from its induced core subgraph to the input graph.",
+          "correspondence": "Lean universally binds the input graph and existentially binds the host after input connectivity. It takes the cardinality of the subtype of connected host subgraphs containing the vertex, selects all weak maximizers, induces the host graph on them and requires an isomorphism.",
+          "definitions": "The subgraph number counts actual connected subgraphs containing the vertex. The subgraph core consists of all vertices attaining the largest count. The core subgraph is the induced graph on that vertex set.",
+          "hypotheses": "Section One says that graphs are finite, simple, connected and undirected. Both the input and the host obey this convention. Connectivity requires nonempty vertex sets.",
+          "reviewer": "site-review-4NMhXFZZ984kE0TmhrgP32sD10DIGHfP4K05w6AHr-I",
+          "scope": "This is the positive proposition asked in Question Three dot Twenty-Eight. The formulation covers all finite connected inputs, and no restriction on host order or assumption of vertex transitivity is imposed.",
+          "source_statement": "Page nine asks whether, given a graph, there exists a graph whose core subgraph is isomorphic to the given graph. The paragraph before the question and the definition on the same page fix the meaning of the core subgraph."
+        },
+        "dependencies": "The Lean file imports Mathlib and defines the count and maximizing set locally. The paper supplies the graph convention, the subgraph core definition and the exact realization question.",
+        "domains": "The input and host have finite vertex types and SimpleGraph supplies undirected loopless simple adjacency. Each graph has its own connectivity condition and the host has a separately quantified vertex type.",
+        "evidence": {
+          "audit_sha256": "79eb8855831334bbea07ba253d73e8cdb44bfecf79d0c322982d4089f9a5ae38",
+          "owner_pull_request": 1,
+          "proposal_sha256": "af796ae124d70a8ef27939ec81bcf8c58ae11efae588590db799d1e5f44ddd9b"
+        },
+        "nonvacuity": "The connected input domain includes a graph on one vertex. Each host is nonempty and finite, its vertex counts have an attained maximum, and the final isomorphism has a nonempty input graph as its codomain.",
+        "preparer": "site-publication-c61705b84e7bdc7e40587095d607cb2ba0494d7c",
+        "reviewer": "site-review-4NMhXFZZ984kE0TmhrgP32sD10DIGHfP4K05w6AHr-I",
+        "source_sha256": "cb54674792e75f2375d98f4a208dd6276e441709f05555f7fc562443d26f302e",
+        "target_digest": "eab4e6455d890d3d0609961f67340ce8a73933c7bdb7454d6fd15482a1ae333a"
+      },
       "source": {
         "authors": [
           "Dinesh Pandey",
@@ -35,7 +59,7 @@
         "revision": "c61705b84e7bdc7e40587095d607cb2ba0494d7c",
         "sha256": "cb54674792e75f2375d98f4a208dd6276e441709f05555f7fc562443d26f302e"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "eab4e6455d890d3d0609961f67340ce8a73933c7bdb7454d6fd15482a1ae333a"
     }
   }
