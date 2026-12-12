@@ -1,0 +1,118 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Given any finite simple connected undirected graph $G$",
+      "id": "input-graph",
+      "lean_fragment": "∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "does there exist a finite simple connected undirected graph $H$",
+      "id": "host-graph",
+      "lean_fragment": "∃ (W : Type) (_ : Finite W) (H : SimpleGraph W),\n      let subgraphNumber (v : W) : ℕ :=\n        Nat.card {K : H.Subgraph // K.Connected ∧ v ∈ K.verts}\n      let core : Set W := {v | ∀ w : W, subgraphNumber w ≤ subgraphNumber v}\n      H.Connected ∧ Nonempty (SimpleGraph.Iso (H.induce core) G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "let $f_H(v)$ be the number of connected subgraphs of $H$ containing the vertex $v$.",
+      "id": "subgraph-number",
+      "lean_fragment": "Nat.card {K : H.Subgraph // K.Connected ∧ v ∈ K.verts}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each connected subgraph is specified by its vertex set and edge set. Single-vertex subgraphs are included and distinct edge sets on the same vertex set are counted separately.",
+      "id": "subgraph-data",
+      "lean_fragment": "Nat.card {K : H.Subgraph // K.Connected ∧ v ∈ K.verts}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The subgraph core of $H$ is\n$$\nS_c(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ f_H(w)\\le f_H(v)\\}.\n$$",
+      "id": "all-maximizers",
+      "lean_fragment": "let core : Set W := {v | ∀ w : W, subgraphNumber w ≤ subgraphNumber v}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The core subgraph of $H$ is the induced subgraph $H[S_c(H)]$.",
+      "id": "induced-core",
+      "lean_fragment": "H.induce core",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $H[S_c(H)]\\cong G$?",
+      "id": "realization-isomorphism",
+      "lean_fragment": "Nonempty (SimpleGraph.Iso (H.induce core) G)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Both graphs have nonempty vertex sets.",
+      "id": "nonempty-vertex-domains",
+      "lean_fragment": "∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →\n    ∃ (W : Type) (_ : Finite W) (H : SimpleGraph W),\n      let subgraphNumber (v : W) : ℕ :=\n        Nat.card {K : H.Subgraph // K.Connected ∧ v ∈ K.verts}\n      let core : Set W := {v | ∀ w : W, subgraphNumber w ≤ subgraphNumber v}\n      H.Connected ∧ Nonempty (SimpleGraph.Iso (H.induce core) G)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c61705b84e7bdc7e40587095d607cb2ba0494d7c",
+  "reading": {
+    "en": {
+      "contribution": "The formal statement gives every finite simple connected undirected graph its own possible finite connected host. It counts connected subgraphs with their original edge choices and asks for an isomorphism with the induced graph on every vertex attaining the maximum.",
+      "credit": "Dinesh Pandey and Kamal Lochan Patra defined the subgraph core and posed this realization question in the October 2021 preprint Some new central parts of connected graphs. Their definition extends the subtree core of trees studied by Székely and Wang.",
+      "motivation": "The authors extend the subtree core of a tree to connected graphs by counting connected subgraphs through each vertex. They then ask which graphs can occur as the induced graph on all vertices with the largest count.",
+      "statement": "For a finite simple connected undirected graph $H$, let $f_H(v)$ be the number of connected subgraphs of $H$ containing the vertex $v$. The subgraph core of $H$ is\n$$\nS_c(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ f_H(w)\\le f_H(v)\\}.\n$$\nThe core subgraph of $H$ is the induced subgraph $H[S_c(H)]$.\n\nGiven any finite simple connected undirected graph $G$, does there exist a finite simple connected undirected graph $H$ such that $H[S_c(H)]\\cong G$?",
+      "title": "Realizing graphs as core subgraphs"
+    },
+    "zh": {
+      "contribution": "形式化陈述对每个有限简单连通无向图分别要求存在有限连通宿主，按实际顶点与边的选择统计连通子图，并要求宿主在全部并列最大顶点上的诱导子图与给定图同构。",
+      "credit": "Dinesh Pandey 与 Kamal Lochan Patra 在二零二一年十月的预印本《连通图的一些新中心部分》中定义了子图核心，并在问题三点二十八提出这一实现问题。该定义推广了 Székely 与 Wang 研究的树的子树核心。",
+      "motivation": "作者以包含每个顶点的连通子图数，将树的子树核心推广到连通图，并询问任意给定的连通图能否由某个宿主图的全体最大值顶点诱导得到。",
+      "statement": "设 $H$ 为有限简单连通无向图，令 $f_H(v)$ 为 $H$ 中含顶点 $v$ 的连通子图数。$H$ 的子图核心为\n$$\nS_c(H)=\\{v\\in V(H)\\mid \\forall w\\in V(H),\\ f_H(w)\\le f_H(v)\\}.\n$$\n$H$ 的核心子图是诱导子图 $H[S_c(H)]$。\n\n给定任意有限简单连通无向图 $G$，是否存在有限简单连通无向图 $H$，使得 $H[S_c(H)]\\cong G$？",
+      "title": "图作为核心子图的实现问题"
+    }
+  },
+  "repository": "lean4human/L4H-20261212-001241-76C2-RealizingGraphsAsCoreSubgraphs",
+  "review_scope": {
+    "boundary_cases": "A single vertex is allowed both as a graph and as a counted connected subgraph. Every vertex tied for the maximum enters the core. Distinct edge choices on the same vertices are counted separately.",
+    "correspondence": {
+      "conclusion": "For each input graph there exists a finite connected host together with an isomorphism from its induced core subgraph to the input graph.",
+      "correspondence": "Lean universally binds the input graph and existentially binds the host after input connectivity. It takes the cardinality of the subtype of connected host subgraphs containing the vertex, selects all weak maximizers, induces the host graph on them and requires an isomorphism.",
+      "definitions": "The subgraph number counts actual connected subgraphs containing the vertex. The subgraph core consists of all vertices attaining the largest count. The core subgraph is the induced graph on that vertex set.",
+      "hypotheses": "Section One says that graphs are finite, simple, connected and undirected. Both the input and the host obey this convention. Connectivity requires nonempty vertex sets.",
+      "reviewer": "site-review-4NMhXFZZ984kE0TmhrgP32sD10DIGHfP4K05w6AHr-I",
+      "scope": "This is the positive proposition asked in Question Three dot Twenty-Eight. The formulation covers all finite connected inputs, and no restriction on host order or assumption of vertex transitivity is imposed.",
+      "source_statement": "Page nine asks whether, given a graph, there exists a graph whose core subgraph is isomorphic to the given graph. The paragraph before the question and the definition on the same page fix the meaning of the core subgraph."
+    },
+    "dependencies": "The Lean file imports Mathlib and defines the count and maximizing set locally. The paper supplies the graph convention, the subgraph core definition and the exact realization question.",
+    "domains": "The input and host have finite vertex types and SimpleGraph supplies undirected loopless simple adjacency. Each graph has its own connectivity condition and the host has a separately quantified vertex type.",
+    "nonvacuity": "The connected input domain includes a graph on one vertex. Each host is nonempty and finite, its vertex counts have an attained maximum, and the final isomorphism has a nonempty input graph as its codomain.",
+    "preparer": "site-publication-c61705b84e7bdc7e40587095d607cb2ba0494d7c",
+    "reviewer": "site-review-4NMhXFZZ984kE0TmhrgP32sD10DIGHfP4K05w6AHr-I",
+    "source_sha256": "cb54674792e75f2375d98f4a208dd6276e441709f05555f7fc562443d26f302e",
+    "target_digest": "eab4e6455d890d3d0609961f67340ce8a73933c7bdb7454d6fd15482a1ae333a"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Dinesh Pandey",
+      "Kamal Lochan Patra"
+    ],
+    "locator": "Section Three, subsection Two, page Nine, Question Three dot Twenty-Eight. Definition Three dot Twenty-Three on the same page defines the subgraph core. The paragraph introducing the question defines the core subgraph. The opening paragraph of Section One on page One specifies the graph domain.",
+    "path": "README.md",
+    "prior_credit": "Dinesh Pandey and Kamal Lochan Patra posed the question in the October 2021 version of their paper.",
+    "revision": "c61705b84e7bdc7e40587095d607cb2ba0494d7c",
+    "sha256": "cb54674792e75f2375d98f4a208dd6276e441709f05555f7fc562443d26f302e"
+  },
+  "source_digest": "cb54674792e75f2375d98f4a208dd6276e441709f05555f7fc562443d26f302e",
+  "sources": {
+    "README.md": {
+      "sha256": "cb54674792e75f2375d98f4a208dd6276e441709f05555f7fc562443d26f302e"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ (V : Type) [Finite V] (G : SimpleGraph V), G.Connected →\n    ∃ (W : Type) (_ : Finite W) (H : SimpleGraph W),\n      let subgraphNumber (v : W) : ℕ :=\n        Nat.card {K : H.Subgraph // K.Connected ∧ v ∈ K.verts}\n      let core : Set W := {v | ∀ w : W, subgraphNumber w ≤ subgraphNumber v}\n      H.Connected ∧ Nonempty (SimpleGraph.Iso (H.induce core) G)\n",
+    "state": "preparing",
+    "target_digest": "eab4e6455d890d3d0609961f67340ce8a73933c7bdb7454d6fd15482a1ae333a"
+  },
+  "target_id": "proposition"
+}
