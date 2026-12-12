@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Connected input graphs include a single vertex and exclude an empty vertex type.",
+      "clause": "input-graph",
+      "conclusion": "A possible host and isomorphism must be supplied for every input satisfying the antecedent.",
+      "definitions": "SimpleGraph represents an undirected graph with loopless adjacency and no multiplicities.",
+      "dependencies": "The domain follows the first paragraph of Section One and uses Mathlib graph notions. Every finite graph has a representative on a vertex type in the universe used here.",
+      "hypotheses": "The input type is finite and input connectivity is the antecedent of the implication.",
+      "nonvacuity": "The input range is inhabited by the connected simple graph on one vertex.",
+      "quantifiers": "The input vertex type and graph are universally quantified before the host is chosen.",
+      "scope_and_credit": "The universally quantified graph is the given graph in the question of Pandey and Patra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The separate host type admits any finite order consistent with connectivity and the required isomorphism.",
+      "clause": "host-graph",
+      "conclusion": "The existential witnesses share one host graph for the count, its maximizing set and the final isomorphism.",
+      "definitions": "SimpleGraph on the host vertex type supplies simple undirected adjacency on that type.",
+      "dependencies": "The question on page nine introduces the host and the graph convention on page one applies to it.",
+      "hypotheses": "The host witnesses include evidence of finite order, and host connectivity is required in the conclusion.",
+      "nonvacuity": "Host connectivity requires vertices, and the induced graph isomorphism must realize the given graph.",
+      "quantifiers": "The host vertex type, its finiteness witness and the graph on it are existentially quantified after the input.",
+      "scope_and_credit": "The paper writes the host as G prime. The frozen manuscript names the same witness H.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A connected singleton on the given vertex is one of the objects counted by the subtype.",
+      "clause": "subgraph-number",
+      "conclusion": "The resulting natural number is the score assigned to the indicated vertex in the original definition.",
+      "definitions": "Natural-number cardinality counts the subtype whose members are connected and contain the chosen vertex.",
+      "dependencies": "The correspondence uses Definition Three dot Twenty-Three and Mathlib subgraphs and cardinality.",
+      "hypotheses": "The host has finitely many vertices, so finitely many vertex and edge choices are available.",
+      "nonvacuity": "For every host vertex the singleton provides at least one connected subgraph contributing to its count.",
+      "quantifiers": "For each host vertex, the count ranges over all actual host subgraphs satisfying both predicates.",
+      "scope_and_credit": "This is the count through one vertex defined by Pandey and Patra in Section Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton has empty edge set and satisfies connectivity, including when the host itself has one vertex.",
+      "clause": "subgraph-data",
+      "conclusion": "Every allowed pair of vertices and edges contributes one object to the cardinality, with distinct edge selections kept distinct.",
+      "definitions": "A host subgraph stores a vertex set and an adjacency relation consisting of host edges.",
+      "dependencies": "The proof of Theorem Three dot Twenty-Six explicitly acts on both vertex sets and edge sets of counted subgraphs.",
+      "hypotheses": "The two predicates constrain connectivity and membership of the specified vertex in that vertex set.",
+      "nonvacuity": "The singleton example provides an admissible object without requiring a host edge.",
+      "quantifiers": "The subtype ranges over subgraph structures before applying the connectivity and membership tests.",
+      "scope_and_credit": "The frozen explanation makes explicit the ordinary connected subgraphs used by Pandey and Patra.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Every vertex is included if all counts are equal, including the single vertex of a singleton host.",
+      "clause": "all-maximizers",
+      "conclusion": "The comparison puts the candidate count on the greater side and includes all vertices tied for the maximum.",
+      "definitions": "The core is a set of vertices satisfying the weak maximum comparison for their subgraph numbers.",
+      "dependencies": "The comparison spells out the maximum subgraph number in Definition Three dot Twenty-Three.",
+      "hypotheses": "Both sides of the comparison are counts formed in the same finite connected host.",
+      "nonvacuity": "A natural-number score attains its maximum on the finite nonempty host vertex domain.",
+      "quantifiers": "For any candidate host vertex, the comparison is required against every host vertex.",
+      "scope_and_credit": "Pandey and Patra define the entire set of maximizing vertices under this one-vertex count.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton maximizing set induces a one-vertex graph and the entire host set induces the whole host up to isomorphism.",
+      "clause": "induced-core",
+      "conclusion": "Every host edge with both endpoints in the maximizing set appears in the resulting simple graph.",
+      "definitions": "Induce has the core as its vertex subtype and restricts the host adjacency to pairs in that subtype.",
+      "dependencies": "The paragraph immediately before Question Three dot Twenty-Eight defines this induced subgraph.",
+      "hypotheses": "The vertex subset consists exactly of the host vertices passing the weak comparison.",
+      "nonvacuity": "The finite connected host has a maximizer, so the induced graph has a vertex.",
+      "quantifiers": "Induction takes place on the full maximizing set defined in the existential host.",
+      "scope_and_credit": "The core subgraph in this question uses the authors’ subgraph core of Definition Three dot Twenty-Three.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The same requirement applies when the input has one vertex or the maximizing set is the full host.",
+      "clause": "realization-isomorphism",
+      "conclusion": "The Lean proposition asserts that such an isomorphism exists, in the order used by the paper.",
+      "definitions": "SimpleGraph.Iso is a bijection of vertices preserving and reflecting graph adjacency.",
+      "dependencies": "The conclusion comes from the final words of Question Three dot Twenty-Eight and uses the Mathlib graph isomorphism type.",
+      "hypotheses": "The domain is the induced graph on all host maximizers and the codomain is the given connected simple graph.",
+      "nonvacuity": "A subtype with no vertices cannot be isomorphic to the nonempty input graph.",
+      "quantifiers": "For each connected input, the isomorphism is required for the host chosen under the existential quantifier.",
+      "scope_and_credit": "This is the affirmative proposition asked by Pandey and Patra in their realization question.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Empty input types do not satisfy the antecedent, empty hosts cannot witness the conclusion and singleton graphs remain allowed.",
+      "clause": "nonempty-vertex-domains",
+      "conclusion": "The witness is a connected host and has an induced core isomorphic to the connected input.",
+      "definitions": "Mathlib graph connectivity includes vertex nonemptiness for each of the two simple graphs.",
+      "dependencies": "This correspondence uses Mathlib Connected on both graphs and the paper’s opening graph convention.",
+      "hypotheses": "Section One fixes the connected graph convention for the graphs occurring in the paper.",
+      "nonvacuity": "Singleton connected graphs belong to the input domain and the core of a finite connected host is attained.",
+      "quantifiers": "The input connectivity is tested for each universal input and the host connectivity is part of each witness.",
+      "scope_and_credit": "The nonempty vertex assumption expresses the connected domain of the original question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "af796ae124d70a8ef27939ec81bcf8c58ae11efae588590db799d1e5f44ddd9b",
+  "repository": "lean4human/L4H-20261212-001241-76C2-RealizingGraphsAsCoreSubgraphs",
+  "reviewer_operation": "site-review-4NMhXFZZ984kE0TmhrgP32sD10DIGHfP4K05w6AHr-I",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The first paragraph of Section One, Definition Three dot Twenty-Three and the sentence defining the induced core subgraph account for the graph domain, the full connected-subgraph count and all maximizing vertices. Question Three dot Twenty-Eight then asks for a possibly different finite connected host for each given graph, with an isomorphism from that host’s induced core to the given graph. The clauses cover the hypotheses, quantifier order, counting convention, equality cases, induced adjacency and isomorphism. The question gives no fixed host size and no additional requirement of vertex transitivity, block containment or chosen embedding.",
+  "source_digest": "cb54674792e75f2375d98f4a208dd6276e441709f05555f7fc562443d26f302e",
+  "target_id": "proposition"
+}
